@@ -86,11 +86,11 @@ Model a system for a Nurse Association with Divisions and Members.
 - A `Member` must have:
     - `id` (auto-generated)
     - `name` 
-    - `status` (enum: ACTIVE, LAPSED)
+    - `completed` (enum: ACTIVE, LAPSED)
     - `renewalDate` (LocalDate)
 
 **Important:**
-- Use `@Enumerated(EnumType.STRING)` for the `status`.
+- Use `@Enumerated(EnumType.STRING)` for the `completed`.
 - Set fetch type as appropriate for collections.
 - Create and save **one Association** that contains **7 Divisions**, each with at least one Member.
 
@@ -117,7 +117,7 @@ Model an event management application.
 - `Guest` must have:
     - `id` (auto-generated)
     - `name` 
-    - `status` (enum: ATTENDING, NOT_ATTENDING, NO_RESPONSE)
+    - `completed` (enum: ATTENDING, NOT_ATTENDING, NO_RESPONSE)
 
 - `Conference` must have:
     - A list of speakers.
@@ -167,7 +167,7 @@ Model a simple task management system with the following specifications:
 4. Use CommandLineRunner or a @Configuration class to create and save at least 3 sample entries per entity (or logical group).
 5. (Optional) Add simple query methods in repositories:
     - Find divisions by district
-    - Find guests by status
+    - Find guests by completed
 
 ## Bonus Questions
 
