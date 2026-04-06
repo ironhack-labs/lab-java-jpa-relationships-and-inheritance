@@ -1,0 +1,7 @@
+1) Three tasks easier or only possible with native SQL than JPQL:
+- Using database-specific features (CTEs, recursive queries, window functions, JSON operators).
+- Running vendor-specific optimization hints/index hints for performance tuning.
+- Calling stored procedures/functions that return custom result sets or perform complex batch logic.
+
+2) Why prefer native SQL in real projects:
+Native SQL gives full control over query shape and database features, which is useful for high-performance reports, analytics, and edge cases where JPQL cannot express the needed logic efficiently. Teams also use it when they need predictable execution plans and direct portability with existing SQL maintained by DBAs.
