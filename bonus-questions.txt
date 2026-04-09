@@ -1,0 +1,13 @@
+1. List 3 tasks that can be performed with native SQL but are hard or impossible with JPQL:
+
+Database-specific functions: JPQL doesn't support many functions that are unique to specific databases, like YEAR(), MONTH(), or advanced string functions. If I need to extract parts of a date or use special formatting, native SQL is much easier.
+
+Complex Aggregations: When I have very complex queries with many joins or need to use "window functions," JPQL gets too complicated or simply doesn't support them.
+
+Stored Procedures and Views: Working directly with database-level objects like stored procedures or views is often impossible in JPQL because it only wants to talk to Java Entities.
+
+2. Explain why you might prefer using native SQL over JPQL in real-world projects:
+
+In real projects, I would prefer native SQL mainly for performance. JPQL is a bit slower because Hibernate has to translate it into SQL first, and sometimes that translation isn't very efficient. With native SQL, the database executes the command directly, which is faster for heavy data.
+
+Also, native SQL gives me full control. I can optimize the query exactly how I want. The only downside is that native SQL "locks" you to one database (like MySQL), so you can't easily switch to another one later, but for speed and complex logic, it's often the better choice.
