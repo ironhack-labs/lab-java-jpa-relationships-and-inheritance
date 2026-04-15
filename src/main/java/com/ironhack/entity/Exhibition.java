@@ -12,4 +12,8 @@ public class Exhibition extends Event {
     public Exhibition(String title, String location) {
         super(title, location);
     }
+
+
+
+
 }

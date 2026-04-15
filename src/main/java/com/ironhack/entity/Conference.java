@@ -28,6 +28,8 @@ public class Conference extends Event {
         return speakers;
     }
 
+
+
     public void setSpeakers(List<Speaker> speakers) {
         this.speakers = speakers;
     }

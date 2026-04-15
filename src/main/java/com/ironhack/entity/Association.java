@@ -22,6 +22,15 @@ public class Association {
     public Association() {
     }
 
+
+    public List<Division> getDivisions() {
+        return divisions;
+    }
+
+    public void setDivisions(List<Division> divisions) {
+        this.divisions = divisions;
+    }
+
     public Association(String name) {
         this.name = name;
     }
