@@ -3,14 +3,14 @@ package com.ironhack.labjavajparelationshipsandinheritance.config;
 import com.ironhack.labjavajparelationshipsandinheritance.model.association.Association;
 import com.ironhack.labjavajparelationshipsandinheritance.model.contact.Contact;
 import com.ironhack.labjavajparelationshipsandinheritance.model.contact.Name;
-import com.ironhack.labjavajparelationshipsandinheritance.repository.AssociationRepository;
-import com.ironhack.labjavajparelationshipsandinheritance.repository.ContactRepository;
-import com.ironhack.labjavajparelationshipsandinheritance.repository.DivisionRepository;
-import com.ironhack.labjavajparelationshipsandinheritance.repository.MemberRepository;
+import com.ironhack.labjavajparelationshipsandinheritance.model.event.*;
+import com.ironhack.labjavajparelationshipsandinheritance.repository.*;
 import com.ironhack.labjavajparelationshipsandinheritance.model.association.Division;
 import org.springframework.boot.CommandLineRunner;
 import com.ironhack.labjavajparelationshipsandinheritance.model.association.Member;
 import com.ironhack.labjavajparelationshipsandinheritance.model.association.MemberStatus;
+
+import java.util.Arrays;
 
 import java.time.LocalDate;
 
@@ -25,7 +25,12 @@ public class DataLoader {
             ContactRepository contactRepository,
             AssociationRepository associationRepository,
             DivisionRepository divisionRepository,
-            MemberRepository memberRepository
+            MemberRepository memberRepository,
+            EventRepository eventRepository,
+            ConferenceRepository conferenceRepository,
+            ExhibitionRepository exhibitionRepository,
+            GuestRepository guestRepository,
+            SpeakerRepository speakerRepository
     ) {
 
         return args -> {
@@ -166,6 +171,57 @@ public class DataLoader {
             division7.setPresident(member7);
             divisionRepository.save(division7);
 
+            //Creando invitados
+            Guest guest1 = new Guest();
+            guest1.setName("Marc Brocoli");
+            guest1.setStatus(GuestStatus.ATTENDING);
+            guestRepository.save(guest1);
+
+            Guest guest2 = new Guest();
+            guest2.setName("Maria Kano");
+            guest2.setStatus(GuestStatus.NOT_RESPONSE);
+            guestRepository.save(guest2);
+
+            Guest guest3 = new Guest();
+            guest3.setName("Juan Perez");
+            guest3.setStatus(GuestStatus.NOT_ATTENDING);
+            guestRepository.save(guest3);
+
+            //speakers
+            Speaker speaker1 = new Speaker();
+            speaker1.setName("Pepe Rubianes");
+            speaker1.setPresentationDuration(80);
+            speakerRepository.save(speaker1);
+
+            Speaker speaker2 = new Speaker();
+            speaker2.setName("Juan Perez");
+            speaker2.setPresentationDuration(100);
+            speakerRepository.save(speaker2);
+
+            Speaker speaker3 = new Speaker();
+            speaker3.setName("Maria Kano");
+            speaker3.setPresentationDuration(120);
+            speakerRepository.save(speaker3);
+
+            //conferencias
+            Conference conference1 = new Conference();
+            conference1.setTitle("Más baratas las patatas");
+            conference1.setDate(LocalDate.of(2026, 1, 12));
+            conference1.setDuration(120);
+            conference1.setLocation("Barcelona");
+            conference1.setGuests(Arrays.asList(guest1, guest2, guest3));
+            conference1.setSpeakers(Arrays.asList(speaker1, speaker2, speaker3));
+            conferenceRepository.save(conference1);
+
+            //exhibitions
+            Exhibition exhibition1 = new Exhibition();
+            exhibition1.setTitle("Avada Kedavra");
+            exhibition1.setDate(LocalDate.of (2026, 4, 12));
+            exhibition1.setDuration(180);
+            exhibition1.setLocation("Piantón");
+
+            exhibition1.setGuests(Arrays.asList(guest1, guest2, guest3));
+            exhibitionRepository.save(exhibition1);
         };
     }
 }
