@@ -1,0 +1,7 @@
+1. Three tasks that can be performed with native SQL but are hard or impossible with JPQL:
+- Database-specific features such as window functions, recursive common table expressions, or vendor-specific optimizer hints.
+- Complex bulk data operations using temporary tables, stored procedures, or database-specific merge/upsert syntax.
+- Advanced schema or administration tasks such as creating indexes, changing table structures, or running database maintenance commands.
+
+2. Why might you prefer native SQL over JPQL in real-world projects?
+Native SQL can be useful when a query needs database-specific behavior, maximum performance tuning, or features that JPQL does not expose. JPQL is portable and entity-focused, but native SQL gives direct control over the exact query sent to the database, which can matter for reporting, analytics, batch operations, and performance-critical screens.
